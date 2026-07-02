@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Categories</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-root" class="app">
+    <header class="app-header">
+      <h1>TaskFlow</h1>
+      <p class="subtitle">Organize work into categories, track pacing, and chain follow-up tasks.</p>
+      <p id="sync-status" class="sync-status">Connecting...</p>
+    </header>
+
+    <section class="dashboard">
+      <div class="dashboard-top">
+        <div class="overall-progress">
+          <span class="overall-pct" id="overall-pct">0%</span>
+          <span class="overall-label">Overall completion</span>
+        </div>
+        <div id="attention-banner" class="attention-banner hidden"></div>
+      </div>
+      <div class="dashboard-grid" id="dashboard-grid"></div>
+      <p id="dashboard-empty" class="empty-state hidden">Add a category below to see your big picture here.</p>
+    </section>
+
+    <section class="add-category-card">
+      <form id="category-form">
+        <input type="hidden" id="category-id">
+        <div class="form-row-split">
+          <input type="text" id="category-name-input" placeholder="New category name (e.g. TradeBrain AI Build)" required maxlength="80">
+          <label class="field">
+            <span>Deadline (optional)</span>
+            <input type="date" id="category-deadline-input">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="category-submit-btn" class="btn btn-primary">Add Category</button>
+          <button type="button" id="category-cancel-btn" class="btn btn-ghost hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="categories-container" class="categories-container"></section>
+    <p id="categories-empty" class="empty-state hidden">No categories yet. Add one above to get started.</p>
+  </div>
+
+  <div id="continue-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Sub-task closed 🎉</h3>
+      <p>Create a follow-up sub-task to continue "<span id="continue-modal-title"></span>"?</p>
+      <div class="modal-actions">
+        <button id="continue-yes" class="btn btn-primary">Create follow-up</button>
+        <button id="continue-no" class="btn btn-ghost">No, I'm done</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
